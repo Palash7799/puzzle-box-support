@@ -151,6 +151,21 @@ footer{text-align:center;margin-top:26px;color:#e8dcff;font-size:13.5px;text-sha
 <footer>Thanks for playing! Made with jelly and love.</footer>
 </main>
 <script>
+// Featured game: ?game=<slug> (e.g. bean-rush) moves that game's card to the very top, so a reel's viewer lands on the game they just watched.
+(function(){
+  try{
+    var g=(new URLSearchParams(location.search).get('game')||'').toLowerCase().replace(/[^a-z-]/g,'');if(!g)return;
+    var a=document.querySelector('a.btn[href*="apps.apple.com"][href*="ct=ig_hub_'+g+'"]');if(!a)return;
+    var sec=a.closest('section');if(!sec||sec.classList.contains('card-hero'))return;
+    var h=document.querySelector('.hero');if(!h||!h.parentNode)return;
+    var lab=document.createElement('h3');lab.className='sec';lab.textContent='The game from the video';
+    h.parentNode.insertBefore(lab,h);h.parentNode.insertBefore(sec,h);
+    sec.classList.remove('left','right');sec.classList.add('left');
+    var b=sec.querySelector('a.btn');if(b){b.textContent='Play free on the App Store';}
+  }catch(e){}
+})();
+</script>
+<script>
 (function(){
   var U='https://xtutypqwnjmyzipzagrx.supabase.co/rest/v1/hub_events',K='sb_publishable_LE6gIKc0zJ7eDVRo93Oysw_R9EDJetV';
   var src=(new URLSearchParams(location.search).get('src')||'direct').slice(0,60);
