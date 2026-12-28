@@ -154,7 +154,7 @@ footer{text-align:center;margin-top:26px;color:#e8dcff;font-size:13.5px;text-sha
 // Featured game: ?game=<slug> (e.g. bean-rush) moves that game's card to the very top, so a reel's viewer lands on the game they just watched.
 (function(){
   try{
-    var FEATURED='bean-rush'; // the studio updates this with every new reel; the bio link never changes. ?game=<slug> still overrides it.
+    var FEATURED='gulp-city'; // the studio updates this with every new reel; the bio link never changes. ?game=<slug> still overrides it.
     var g=(new URLSearchParams(location.search).get('game')||FEATURED).toLowerCase().replace(/[^a-z-]/g,'');if(!g)return;
     var a=document.querySelector('a.btn[href*="apps.apple.com"][href*="ct=ig_hub_'+g+'"]');if(!a)return;
     var sec=a.closest('section');if(!sec||sec.classList.contains('card-hero'))return;
